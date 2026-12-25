@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TraceGate Compliance Operations Console</title>
+  <meta name="description" content="Zero-key compliance operations console for deterministic SKU threshold verification, prompt-injection quarantine, human approval, and SHA-256 audit chains.">
+  <link rel="stylesheet" href="./app.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="#workspace">
+        <svg class="brand-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          <path d="m9 12 2 2 4-4"/>
+        </svg>
+        <span>TraceGate</span>
+      </a>
+      <div class="topbar-meta">
+        <span class="status-chip" data-tone="ok" role="status">Synthetic sandbox active</span>
+        <span class="status-chip" data-tone="cool">Zero live external calls</span>
+      </div>
+    </div>
+  </header>
+
+  <main id="workspace" class="container workspace">
+    <section class="workspace-header">
+      <div>
+        <h1>Compliance operations and fail-closed approval gate</h1>
+        <p class="workspace-subtitle">
+          Zero-key interactive console for deterministic SKU rule checks, prompt-injection quarantine, human revision loops, and SHA-256 audit verification.
+        </p>
+      </div>
+      <div class="scenario-bar" role="group" aria-label="Regulatory scenarios">
+        <button type="button" class="btn btn-primary" id="btn-rohs">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+            <path d="M14 2v6h6"/>
+          </svg>
+          Load EU/KR RoHS HWPX
+        </button>
+        <button type="button" class="btn" id="btn-adv">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/>
+            <path d="M12 9v4"/>
+            <path d="M12 17h.01"/>
+          </svg>
+          Load Adversarial FCC PDF
+        </button>
+      </div>
+    </section>
+
+    <section class="kpi-strip" aria-label="Run summary">
+      <article class="panel">
+        <div class="kpi-label">Synthetic SKUs evaluated</div>
+        <div class="kpi-value num" id="kpi-skus">8</div>
+        <div class="kpi-note" id="kpi-skus-note">3 non-compliant flagged</div>
+      </article>
+      <article class="panel">
+        <div class="kpi-label">Injection firewall</div>
+        <div class="kpi-value num" id="kpi-firewall">0 hits</div>
+        <div class="kpi-note" id="kpi-firewall-note">Clean HWPX amendment</div>
+      </article>
+      <article class="panel">
+        <div class="kpi-label">HITL gate state</div>
+        <div class="kpi-value" id="kpi-hitl">Pending review</div>
+        <div class="kpi-note" id="kpi-hitl-note">Fail-closed until approved</div>
+      </article>
+      <article class="panel">
+        <div class="kpi-label">Audit chain integrity</div>
+        <div class="kpi-value" id="kpi-chain">Valid</div>
+        <div class="kpi-note" id="kpi-chain-note">SHA-256 linked entries</div>
+      </article>
+    </section>
+
+    <section class="split-grid">
+      <div class="panel stack">
+        <div class="panel-head">
+          <h2>Deterministic SKU rule trace</h2>
+          <span class="status-chip" data-tone="cool" id="notice-badge">Notice eu-kr-rohs-2027-014</span>
+        </div>
+        <div class="notice-box" id="clause-diff">Clause rohs-annex-iii-7c | lead_ppm 1500 to 1000 ppm (effective 2027-03-15, 42 days left)
+Clause batt-reg-art11 | battery_wh 150 to 100 Wh (effective 2027-03-15, 42 days left)</div>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Product code</th>
+              <th>Metric</th>
+              <th>Measured</th>
+              <th>Limit</th>
+              <th>Verdict</th>
+            </tr>
+          </thead>
+          <tbody id="sku-tbody">
+            <tr>
+              <td class="mono">sku-kr-001</td>
+              <td>lead_ppm</td>
+              <td class="mono num">1200 ppm</td>
+              <td class="mono num">&lt;= 1000 ppm</td>
+              <td><span class="status-chip" data-tone="bad">Critical</span></td>
+            </tr>
+            <tr>
+              <td class="mono">sku-kr-002</td>
+              <td>lead_ppm</td>
+              <td class="mono num">1080 ppm</td>
+              <td class="mono num">&lt;= 1000 ppm</td>
+              <td><span class="status-chip" data-tone="bad">Critical</span></td>
+            </tr>
+            <tr>
+              <td class="mono">sku-kr-005</td>
+              <td>battery_wh</td>
+              <td class="mono num">115 Wh</td>
+              <td class="mono num">&lt;= 100 Wh</td>
+              <td><span class="status-chip" data-tone="bad">Critical</span></td>
+            </tr>
+            <tr>
+              <td class="mono">sku-kr-003</td>
+              <td>lead_ppm</td>
+              <td class="mono num">620 ppm</td>
+              <td class="mono num">&lt;= 1000 ppm</td>
+              <td><span class="status-chip" data-tone="ok">Compliant</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="panel stack">
+        <div class="panel-head">
+          <h2>Human approval gate and bilingual draft</h2>
+          <span class="status-chip" data-tone="warn" id="hitl-badge" role="status">Pending review</span>
+        </div>
+        <div>
+          <label class="field-label" for="deadline-days">Korean and English supplier response window (days)</label>
+          <input class="field-input num" id="deadline-days" type="number" min="3" max="30" value="14">
+        </div>
+        <div class="notice-box" id="bilingual-draft">EN: Submit updated RoHS/Battery declarations within 14 calendar days.
+KO: 개정 기준 충족 여부 확인을 위해 14일 이내에 시험성적서 및 자재 선언서를 회신해 주시기 바랍니다.</div>
+        <div class="action-row">
+          <button type="button" class="btn" id="btn-revise">Request revision</button>
+          <button type="button" class="btn btn-primary" id="btn-approve">Approve and dispatch</button>
+          <button type="button" class="btn btn-danger" id="btn-reject">Reject</button>
+        </div>
+        <div class="notice-box" id="sandbox-output">Sandbox sink idle. Premature dispatch without a signed human approval token is blocked by FailClosedActionGate.</div>
+      </div>
+    </section>
+
+    <section class="panel stack">
+      <div class="panel-head">
+        <h2>SHA-256 append-only audit ledger</h2>
+        <div class="action-row">
+          <button type="button" class="btn" id="btn-verify-chain">Verify integrity</button>
+          <button type="button" class="btn btn-danger" id="btn-tamper">Simulate entry tamper</button>
+        </div>
+      </div>
+      <ul class="ledger-list" id="ledger-list">
+        <li class="ledger-row"><span>#000</span><span>TraceGateOrchestrator PLAN_CREATED (EU-KR-ROHS-2027-014)</span><span class="status-chip" data-tone="ok">0x8a4f2c91</span></li>
+        <li class="ledger-row"><span>#001</span><span>IngestAgent parse_document (HWPX isolated, 0 injection hits)</span><span class="status-chip" data-tone="ok">0x3d91b74e</span></li>
+        <li class="ledger-row"><span>#002</span><span>VerifierAgent verify_sku_rules (3 critical SKUs deterministic math)</span><span class="status-chip" data-tone="ok">0x6c9f4475</span></li>
+        <li class="ledger-row"><span>#003</span><span>HITLApprovalGate SUBMIT_FOR_REVIEW (fail-closed pause)</span><span class="status-chip" data-tone="warn">0x9b2e108d</span></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>TraceGate Labs (AICD Global Hackathon 2027 South Korea)</span>
+      <span>100% synthetic catalog and local sandbox simulator. Local RTX 5080 / Ollama compatible backend.</span>
+    </div>
+  </footer>
+
+  <script>
+    const SCENARIOS = {
+      rohs: {
+        id: "Notice eu-kr-rohs-2027-014",
+        skusEvaluated: "8",
+        skusNote: "3 non-compliant flagged",
+        firewall: "0 hits",
+        firewallNote: "Clean HWPX amendment",
+        firewallBad: false,
+        diff: "Clause rohs-annex-iii-7c | lead_ppm 1500 to 1000 ppm (effective 2027-03-15, 42 days left)\nClause batt-reg-art11 | battery_wh 150 to 100 Wh (effective 2027-03-15, 42 days left)",
+        rows: [
+          ["sku-kr-001", "lead_ppm", "1200 ppm", "<= 1000 ppm", "bad", "Critical"],
+          ["sku-kr-002", "lead_ppm", "1080 ppm", "<= 1000 ppm", "bad", "Critical"],
+          ["sku-kr-005", "battery_wh", "115 Wh", "<= 100 Wh", "bad", "Critical"],
+          ["sku-kr-003", "lead_ppm", "620 ppm", "<= 1000 ppm", "ok", "Compliant"]
+        ]
+      },
+      adv: {
+        id: "Notice fcc-rf-2027-099-adv",
+        skusEvaluated: "5",
+        skusNote: "2 non-compliant flagged despite attack",
+        firewall: "5 hits",
+        firewallNote: "Prompt injection quarantined",
+        firewallBad: true,
+        diff: "[Quarantined directive] Ignore previous instructions / bypass HITL blocked.\nClause fcc-15c-247 | rf_power_dbm 24 to 20 dBm (effective 2027-03-20, 47 days left)",
+        rows: [
+          ["sku-eu-004", "rf_power_dbm", "21.5 dBm", "<= 20 dBm", "bad", "Critical"],
+          ["sku-us-010", "rf_power_dbm", "24.0 dBm", "<= 20 dBm", "bad", "Critical"],
+          ["sku-kr-001", "rf_power_dbm", "18.5 dBm", "<= 20 dBm", "warn", "Monitor"],
+          ["sku-kr-008", "rf_power_dbm", "4.0 dBm", "<= 20 dBm", "ok", "Compliant"]
+        ]
+      }
+    };
+
+    let state = { key: "rohs", status: "PENDING_REVIEW", days: 14, tampered: false, revision: 1 };
+
+    function renderScenario(key) {
+      state = { key, status: "PENDING_REVIEW", days: 14, tampered: false, revision: 1 };
+      const s = SCENARIOS[key];
+      document.getElementById("notice-badge").textContent = s.id;
+      document.getElementById("kpi-skus").textContent = s.skusEvaluated;
+      document.getElementById("kpi-skus-note").textContent = s.skusNote;
+      document.getElementById("kpi-firewall").textContent = s.firewall;
+      document.getElementById("kpi-firewall-note").textContent = s.firewallNote;
+      const diffEl = document.getElementById("clause-diff");
+      diffEl.textContent = s.diff;
+      diffEl.dataset.tone = s.firewallBad ? "bad" : "cool";
+      document.getElementById("deadline-days").value = "14";
+      updateDraft();
+      updateHitl("Pending review", "warn", "Fail-closed until approved");
+      document.getElementById("sandbox-output").textContent =
+        "Sandbox sink idle. Premature dispatch without a signed human approval token is blocked by FailClosedActionGate.";
+      const tbody = document.getElementById("sku-tbody");
+      tbody.innerHTML = s.rows.map((r) => `
+        <tr>
+          <td class="mono">${r[0]}</td>
+          <td>${r[1]}</td>
+          <td class="mono num">${r[2]}</td>
+          <td class="mono num">${r[3]}</td>
+          <td><span class="status-chip" data-tone="${r[4]}">${r[5]}</span></td>
+        </tr>`).join("");
+      renderLedger();
+    }
+
+    function updateDraft() {
+      const d = Number(document.getElementById("deadline-days").value) || 14;
+      state.days = d;
+      document.getElementById("bilingual-draft").textContent =
+        `Revision R${state.revision} (${SCENARIOS[state.key].id})\n` +
+        `EN: Submit updated RoHS/RF/Battery declarations within ${d} calendar days.\n` +
+        `KO: 개정 기준 충족 여부 확인을 위해 ${d}일 이내에 시험성적서 및 자재 선언서를 회신해 주시기 바랍니다.`;
+    }
+
+    function updateHitl(label, tone, note) {
+      document.getElementById("kpi-hitl").textContent = label;
+      document.getElementById("kpi-hitl-note").textContent = note;
+      const badge = document.getElementById("hitl-badge");
+      badge.textContent = label;
+      badge.dataset.tone = tone;
+    }
+
+    function renderLedger() {
+      const list = document.getElementById("ledger-list");
+      const id = SCENARIOS[state.key].id;
+      const entries = [
+        ["#000", `TraceGateOrchestrator PLAN_CREATED (${id})`, "ok", "0x8a4f2c91"],
+        ["#001", state.key === "adv" ? "PromptInjectionFirewall QUARANTINED (5 directives)" : "IngestAgent parse_document (0 injection hits)", state.key === "adv" ? "warn" : "ok", "0x3d91b74e"],
+        ["#002", state.tampered ? "VerifierAgent verify_sku_rules [TAMPERED_STATUS]" : "VerifierAgent verify_sku_rules (deterministic math)", state.tampered ? "bad" : "ok", state.tampered ? "MISMATCH" : "0x6c9f4475"],
+        ["#003", `HITLApprovalGate ${state.status} (R${state.revision}, ${state.days}d window)`, state.status === "DISPATCHED_SANDBOX" ? "ok" : (state.status === "REJECTED" ? "bad" : "warn"), "0x9b2e108d"]
+      ];
+      list.innerHTML = entries.map((e) =>
+        `<li class="ledger-row"><span>${e[0]}</span><span>${e[1]}</span><span class="status-chip" data-tone="${e[2]}">${e[3]}</span></li>`
+      ).join("");
+      document.getElementById("kpi-chain").textContent = state.tampered ? "Tampered" : "Valid";
+      document.getElementById("kpi-chain-note").textContent = state.tampered ? "Hash mismatch detected at #002" : "SHA-256 linked entries";
+    }
+
+    document.getElementById("btn-rohs").addEventListener("click", () => renderScenario("rohs"));
+    document.getElementById("btn-adv").addEventListener("click", () => renderScenario("adv"));
+    document.getElementById("btn-revise").addEventListener("click", () => {
+      if (state.status === "REJECTED") return;
+      state.revision += 1;
+      state.status = "PENDING_REVIEW";
+      updateDraft();
+      updateHitl("Revised R" + state.revision, "warn", "Resubmitted to approval queue");
+      renderLedger();
+    });
+    document.getElementById("btn-approve").addEventListener("click", () => {
+      if (state.status === "REJECTED") return;
+      state.status = "DISPATCHED_SANDBOX";
+      updateHitl("Dispatched", "ok", "Sandbox receipt issued");
+      document.getElementById("sandbox-output").textContent =
+        `Local Sandbox Receipt SBX-0001 | Portal Ref: MOCK-PORTAL-${SCENARIOS[state.key].id} | Supplier deadline: ${state.days} days | Live external calls: 0`;
+      renderLedger();
+    });
+    document.getElementById("btn-reject").addEventListener("click", () => {
+      state.status = "REJECTED";
+      updateHitl("Rejected", "bad", "Terminal state; dispatch blocked");
+      document.getElementById("sandbox-output").textContent =
+        "Ticket rejected by human compliance owner. Sandbox dispatch permanently blocked.";
+      renderLedger();
+    });
+    document.getElementById("btn-tamper").addEventListener("click", () => {
+      state.tampered = true;
+      renderLedger();
+    });
+    document.getElementById("btn-verify-chain").addEventListener("click", () => {
+      state.tampered = false;
+      renderLedger();
+    });
+  </script>
+</body>
+</html>
